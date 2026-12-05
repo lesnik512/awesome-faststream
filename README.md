@@ -39,9 +39,9 @@ FastStream gives you one API for several message brokers, plus typed messages, d
 
 ## Patterns and Reliability
 
-- [faststream-outbox](https://github.com/modern-python/faststream-outbox) - Transactional outbox that uses a PostgreSQL table as the queue, so messages publish only after the surrounding transaction commits.
+- [faststream-outbox](https://github.com/modern-python/faststream-outbox) - Transactional outbox that uses a PostgreSQL table as the queue, so messages publish only after the surrounding transaction commits. The relay delivers messages at least once, so consumers must handle duplicates.
 - [faststream-redis-timers](https://github.com/modern-python/faststream-redis-timers) - Schedules delayed and recurring messages with Redis-backed distributed timers.
-- [faststream-concurrent-aiokafka](https://github.com/modern-python/faststream-concurrent-aiokafka) - Processes Kafka messages concurrently within a partition via aiokafka middleware.
+- [faststream-concurrent-aiokafka](https://github.com/modern-python/faststream-concurrent-aiokafka) - Processes Kafka messages concurrently within a partition via aiokafka middleware. Register it first so it runs as the outermost middleware, including when using request-scoped dependency injection.
 - [python-cqrs](https://github.com/pypatterns/python-cqrs) - CQRS and event-driven framework that uses FastStream brokers to publish and consume domain events.
 - [taskiq-faststream](https://github.com/taskiq-python/taskiq-faststream) - Adds Taskiq task scheduling to FastStream, for cron and delayed message publishing.
 
